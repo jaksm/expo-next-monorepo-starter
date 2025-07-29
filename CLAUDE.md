@@ -133,6 +133,29 @@ After making changes, always run in this order:
 3. `npm run lint` - Check code quality (must pass --max-warnings 0)
 4. `npm run build` - Verify build success
 
+## Command Reliability & Timeout Protection
+
+**Timeout Safeguards:**
+
+All long-running commands have timeout protection to prevent hanging processes:
+
+- **Setup script** (`npm run setup`): 
+  - `npm install`: 120 seconds (2 minutes)
+  - `lint` and `check-types`: 30 seconds each
+  - Provides clear timeout warnings with next steps
+
+- **Dev commands**: All dev servers properly start and can be terminated
+  - `npm run dev` - Starts all development servers concurrently
+  - `turbo dev --filter=<app>` - Starts specific app development server
+  - All dev commands are marked as persistent in turbo.json
+
+**Command Categories:**
+
+- **Build commands**: All complete successfully with proper error handling
+- **Lint/format commands**: Execute with zero warnings policy, complete within 30s
+- **Test commands**: All test suites pass across the monorepo  
+- **Setup command**: Interactive setup with timeout protection and validation
+
 ## Git Workflow
 
 **Commit Regularly:**

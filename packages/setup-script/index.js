@@ -325,7 +325,7 @@ async function updatePackageScope(config) {
   // Update import statements in source and config files
   const findSourceFiles = (
     dir,
-    extensions = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"],
+    extensions = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json"],
   ) => {
     const files = [];
     const items = fs.readdirSync(dir);
@@ -390,16 +390,22 @@ async function runPostSetupInstallation() {
     // Show progress
     console.log(chalk.gray("Running: npm install"));
 
-    // Run npm install
+    // Run npm install with timeout
     execSync("npm install", {
       cwd: rootDir,
       stdio: ["ignore", "pipe", "pipe"],
+      timeout: 120000, // 2 minutes timeout
     });
 
     log.success("Dependencies installed successfully");
     return true;
   } catch (error) {
-    log.error(`Failed to install dependencies: ${error.message}`);
+    if (error.signal === "SIGTERM") {
+      log.error("npm install timed out after 2 minutes");
+      log.warning("This may indicate a network issue or large dependency tree");
+    } else {
+      log.error(`Failed to install dependencies: ${error.message}`);
+    }
     log.warning('Please run "npm install" manually after setup completes');
     return false;
   }
@@ -465,22 +471,38 @@ async function showEASSetupGuidance(config) {
 
     try {
       console.log(chalk.gray("Running: npm run lint"));
-      execSync("npm run lint", { cwd: rootDir, stdio: "inherit" });
+      execSync("npm run lint", {
+        cwd: rootDir,
+        stdio: "inherit",
+        timeout: 30000, // 30 seconds timeout
+      });
       log.success("Lint check passed");
     } catch (error) {
-      log.warning(
-        "Lint check failed - you may need to fix some issues manually",
-      );
+      if (error.signal === "SIGTERM") {
+        log.warning("Lint check timed out after 30 seconds");
+      } else {
+        log.warning(
+          "Lint check failed - you may need to fix some issues manually",
+        );
+      }
     }
 
     try {
       console.log(chalk.gray("Running: npm run check-types"));
-      execSync("npm run check-types", { cwd: rootDir, stdio: "inherit" });
+      execSync("npm run check-types", {
+        cwd: rootDir,
+        stdio: "inherit",
+        timeout: 30000, // 30 seconds timeout
+      });
       log.success("Type check passed");
     } catch (error) {
-      log.warning(
-        "Type check failed - you may need to fix some issues manually",
-      );
+      if (error.signal === "SIGTERM") {
+        log.warning("Type check timed out after 30 seconds");
+      } else {
+        log.warning(
+          "Type check failed - you may need to fix some issues manually",
+        );
+      }
     }
   }
 
