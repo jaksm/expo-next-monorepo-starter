@@ -7,8 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is an Expo Next.js Monorepo Starter built with Turborepo. Currently contains the standard Turborepo template with Next.js - Expo integration is planned but not yet implemented.
 
 **Tech Stack:**
+
 - Turborepo v2.5.5 monorepo with npm workspaces
-- Next.js 15.4.2 with React 19.1.0 and App Router
+- Next.js 15.4.2 with React 19.0.0 and App Router
 - TypeScript 5.8.x (100% TypeScript codebase)
 - ESLint v9 with zero warnings policy
 - Prettier for code formatting
@@ -17,6 +18,7 @@ This is an Expo Next.js Monorepo Starter built with Turborepo. Currently contain
 ## Development Commands
 
 **Root commands (run from project root):**
+
 - `npm run dev` - Start all development servers (uses Turbopack)
 - `npm run build` - Build all apps and packages
 - `npm run lint` - Run ESLint across all packages (--max-warnings 0)
@@ -24,6 +26,7 @@ This is an Expo Next.js Monorepo Starter built with Turborepo. Currently contain
 - `npm run check-types` - TypeScript type checking across monorepo
 
 **Filtered commands for specific packages:**
+
 - `turbo dev --filter=web` - Run only web app development
 - `turbo build --filter=@repo/ui` - Build only UI package
 
@@ -41,11 +44,13 @@ packages/
 ## Code Conventions
 
 **TypeScript:**
+
 - Strict mode with `noUncheckedIndexedAccess: true`
 - ES2022 target with NodeNext module resolution
 - All packages use `"type": "module"` (ESM)
 
 **Code Style:**
+
 - Components: PascalCase (Button.tsx, Card.tsx)
 - Files: kebab-case for non-components
 - Zero warnings ESLint policy enforced
@@ -53,6 +58,7 @@ packages/
 - Use `"use client"` directive for client components
 
 **Package Organization:**
+
 - Internal packages use `@repo/` prefix
 - Clean imports via package.json exports field
 - Shared configurations in dedicated packages
@@ -60,6 +66,7 @@ packages/
 ## Task Completion Workflow
 
 After making changes, always run in this order:
+
 1. `npm run format` - Format code
 2. `npm run check-types` - Verify TypeScript
 3. `npm run lint` - Check code quality (must pass --max-warnings 0)
@@ -68,6 +75,7 @@ After making changes, always run in this order:
 ## Git Workflow
 
 **Commit Regularly:**
+
 - Commit changes after completing logical units of work
 - Commit after all task completion workflow checks pass
 - Don't let changes accumulate - frequent small commits are better than large ones
@@ -76,6 +84,7 @@ After making changes, always run in this order:
 Follow the conventional commit format: `type(scope): description`
 
 **Common types:**
+
 - `feat:` - New feature
 - `fix:` - Bug fix
 - `docs:` - Documentation changes
@@ -85,6 +94,7 @@ Follow the conventional commit format: `type(scope): description`
 - `chore:` - Maintenance tasks, dependency updates
 
 **Examples:**
+
 - `feat(ui): add Button component with variants`
 - `fix(web): resolve hydration error in layout`
 - `docs: update README with development setup`
