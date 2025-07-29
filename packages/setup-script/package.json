@@ -1,0 +1,28 @@
+{
+  "name": "@repo/setup-script",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive setup script for configuring the monorepo starter kit",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "start": "node index.js",
+    "format": "prettier --write .",
+    "lint": "echo 'No linting for setup script'",
+    "check-types": "echo 'No type checking for setup script'",
+    "test": "echo 'No tests for setup script'"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "inquirer": "^9.3.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
