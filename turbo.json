@@ -26,6 +26,31 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "storybook": {
+      "cache": false,
+      "persistent": true,
+      "env": ["STORYBOOK_ENABLED"]
+    },
+    "storybook:ios": {
+      "cache": false,
+      "persistent": true,
+      "env": ["STORYBOOK_ENABLED"]
+    },
+    "storybook:android": {
+      "cache": false,
+      "persistent": true,
+      "env": ["STORYBOOK_ENABLED"]
+    },
+    "storybook:web": {
+      "cache": false,
+      "persistent": true,
+      "env": ["STORYBOOK_ENABLED"]
+    },
+    "storybook-generate": {
+      "dependsOn": ["^storybook-generate"],
+      "inputs": ["$TURBO_DEFAULT$", "**/*.stories.*"],
+      "outputs": [".rnstorybook/storybook.requires.ts"]
     }
   }
 }
