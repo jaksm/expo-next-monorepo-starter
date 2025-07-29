@@ -1,0 +1,36 @@
+{
+  "name": "web-storybook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6007",
+    "storybook": "storybook dev -p 6007",
+    "build": "storybook build",
+    "build-storybook": "storybook build",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "check-types": "tsc --noEmit",
+    "test": "echo 'No tests for Storybook' && exit 0"
+  },
+  "dependencies": {
+    "@repo/web": "*",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "storybook": "^9.0.18",
+    "@storybook/nextjs": "^9.0.18",
+    "@storybook/addon-docs": "^9.0.18",
+    "@storybook/addon-onboarding": "^9.0.18",
+    "@repo/eslint-config": "*",
+    "@repo/prettier-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "@types/react": "~19.0.10",
+    "@types/react-dom": "19.0.0",
+    "eslint": "^9.31.0",
+    "typescript": "~5.8.3"
+  },
+  "prettier": "@repo/prettier-config"
+}
