@@ -14,7 +14,14 @@
       "dependsOn": ["^check-types"]
     },
     "format": {
-      "dependsOn": ["^format"]
+      "dependsOn": ["^format"],
+      "inputs": ["$TURBO_DEFAULT$"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^test"],
+      "inputs": ["$TURBO_DEFAULT$", "jest.config.*", "**/*.test.*", "**/*.spec.*"],
+      "outputs": ["coverage/**"]
     },
     "dev": {
       "cache": false,

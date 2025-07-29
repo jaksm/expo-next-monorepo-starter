@@ -1,4 +1,5 @@
 import { config as reactInternalConfig } from "./react-internal.js";
+import pluginTestingLibrary from "eslint-plugin-testing-library";
 import globals from "globals";
 
 /**
@@ -37,13 +38,20 @@ export const config = [
       "@typescript-eslint/no-require-imports": "off",
     },
   },
+  // React Native Testing Library rules for test files
   {
-    ignores: [
-      "dist/**",
-      ".expo/**",
-      "ios/**",
-      "android/**",
-      "node_modules/**",
-    ],
+    files: ["**/__tests__/**/*", "**/*.{test,spec}.*"],
+    plugins: {
+      "testing-library": pluginTestingLibrary,
+    },
+    rules: {
+      ...pluginTestingLibrary.configs["react-native"]?.rules,
+      "testing-library/await-async-queries": "error",
+      "testing-library/no-await-sync-queries": "error",
+      "testing-library/no-debugging-utils": "warn",
+    },
+  },
+  {
+    ignores: ["dist/**", ".expo/**", "ios/**", "android/**", "node_modules/**"],
   },
 ];

@@ -1,0 +1,39 @@
+echo "🔧 Running pre-commit pipeline..."
+
+# Step 1: Format code with Prettier
+echo "📝 Step 1: Formatting code with Prettier..."
+npm run format
+if [ $? -ne 0 ]; then
+  echo "❌ Prettier formatting failed. Please fix the issues and try again."
+  exit 1
+fi
+echo "✅ Prettier formatting completed successfully."
+
+# Step 2: Lint code with ESLint
+echo "🧹 Step 2: Linting code with ESLint..."
+npm run lint
+if [ $? -ne 0 ]; then
+  echo "❌ ESLint linting failed. Please fix all linting errors and warnings."
+  exit 1
+fi
+echo "✅ ESLint linting completed successfully."
+
+# Step 3: TypeScript type checking
+echo "🔍 Step 3: Type checking with TypeScript..."
+npm run check-types
+if [ $? -ne 0 ]; then
+  echo "❌ TypeScript type checking failed. Please fix all type errors."
+  exit 1
+fi
+echo "✅ TypeScript type checking completed successfully."
+
+# Step 4: Run tests
+echo "🧪 Step 4: Running tests..."
+npm run test
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed. Please fix failing tests."
+  exit 1
+fi
+echo "✅ All tests passed successfully."
+
+echo "🎉 Pre-commit pipeline completed successfully!"

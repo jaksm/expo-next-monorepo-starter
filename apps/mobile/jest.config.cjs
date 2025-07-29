@@ -12,4 +12,7 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
     '^~/(.*)$': '<rootDir>/$1',
   },
+
+  // Override watchPlugins to remove warnings
+  watchPlugins: [],
 };
