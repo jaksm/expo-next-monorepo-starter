@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
-import EditScreenInfo from '@repo/ui-mobile/EditScreenInfo';
-import { Text, View } from '@repo/ui-mobile/Themed';
+import EditScreenInfo from '@repo/mobile/EditScreenInfo';
+import { Text, View } from '@repo/mobile/Themed';
 
 export default function TabOneScreen() {
   return (

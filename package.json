@@ -23,7 +23,8 @@
   "packageManager": "npm@10.2.4",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "ui/*"
   ],
   "lint-staged": {
     "**/*.{ts,tsx,js,jsx,json,md}": [

@@ -3,9 +3,9 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Link, Tabs } from 'expo-router';
 import { Pressable } from 'react-native';
 
-import Colors from '@repo/ui-mobile/constants/Colors';
-import { useColorScheme } from '@repo/ui-mobile/hooks/useColorScheme';
-import { useClientOnlyValue } from '@repo/ui-mobile/hooks/useClientOnlyValue';
+import Colors from '@repo/mobile/constants/Colors';
+import { useColorScheme } from '@repo/mobile/hooks/useColorScheme';
+import { useClientOnlyValue } from '@repo/mobile/hooks/useClientOnlyValue';
 
 // You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
 function TabBarIcon(props: {
