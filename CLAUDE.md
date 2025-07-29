@@ -45,6 +45,16 @@ This is an Expo Next.js Monorepo Starter built with Turborepo featuring full Rea
 - `npm run web` - Open mobile app in web browser
 - `npm run storybook-generate` - Generate Storybook stories (mobile storybook only)
 
+**EAS Build commands (from apps/mobile):**
+
+- `npm run build:configure` - Configure EAS Build (creates eas.json)
+- `npm run build:dev` - Development builds for all platforms
+- `npm run build:dev:ios:simulator` - Development build for iOS Simulator
+- `npm run build:preview` - Preview builds for internal testing (APK/Ad Hoc)
+- `npm run build:production` - Production builds for app stores (AAB/App Store)
+- `npm run build:local` - Local development builds (requires Xcode/Android Studio)
+- `npm run submit:production` - Submit production builds to app stores
+
 ## Project Structure
 
 ```
@@ -159,6 +169,32 @@ Follow the conventional commit format: `type(scope): description`
 - Metro bundler configured for monorepo with React Native web compatibility
 - Platform-specific bundle identifiers prevent app installation conflicts
 - Both mobile apps support iOS, Android, and web platforms
+
+**EAS Build Configuration:**
+- **Development Profile**: Uses `expo-dev-client` for hot reload and debugging
+- **Development-Simulator Profile**: Dedicated iOS Simulator builds
+- **Preview Profile**: Internal distribution for testing (APK for Android, Ad Hoc for iOS)
+- **Production Profile**: Store-ready builds with auto-increment versioning (AAB/App Store)
+- **Local Builds**: Use `--local` flag for cost-effective local builds (requires Xcode/Android Studio)
+
+**GitHub Integration (Native Expo GitHub App):**
+- **Automatic Builds**: Push to main branch triggers builds automatically
+- **Build Triggers**: Configure in EAS Dashboard for specific branches/PRs
+- **No Tokens Required**: Uses direct GitHub account linking via Expo Dashboard
+- **GitHub Checks**: Builds appear natively in GitHub's checks section
+
+**Setup Requirements:**
+- **Initial Setup**: Run `eas build:configure` to create project on expo.dev
+- **One-time Build**: Complete successful local build per platform first
+- **GitHub Linking**: Connect GitHub account at expo.dev/settings
+- **App Installation**: Install Expo GitHub App on your repository
+- **Repository Connection**: Link repository in EAS Dashboard project settings
+- **Build Triggers**: Configure automatic builds for desired branches
+
+**Build Requirements:**
+- **Cloud Builds**: Expo account with EAS Build access
+- **Local iOS Builds**: macOS with Xcode, Apple Developer Program for store builds
+- **Local Android Builds**: Android Studio with SDK, auto-generated keystore
 
 **Storybook Integration:**
 - Mobile Storybook runs as separate Expo app with unique bundle ID
