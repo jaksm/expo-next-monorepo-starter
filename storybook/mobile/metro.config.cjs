@@ -4,6 +4,6 @@ const withStorybook = require('@storybook/react-native/metro/withStorybook');
 const defaultConfig = getDefaultConfig(__dirname);
 
 module.exports = withStorybook(defaultConfig, {
-  enabled: process.env.STORYBOOK_ENABLED === 'true',
+  enabled: true,
   configPath: './.rnstorybook',
 });

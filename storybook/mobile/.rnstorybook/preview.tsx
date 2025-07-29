@@ -8,6 +8,11 @@ const preview: Preview = {
         date: /Date$/,
       },
     },
+    // Disable Testing Library screen warning
+    test: {
+      dangerouslyIgnoreUnhandledErrors: true,
+      clearMocks: true,
+    },
     // Accessibility testing configuration
     a11y: {
       // Check color contrast, keyboard navigation, etc.

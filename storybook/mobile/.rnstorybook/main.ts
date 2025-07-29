@@ -1,10 +1,8 @@
 import type { StorybookConfig } from '@storybook/react-native';
 
 const main: StorybookConfig = {
-  stories: [
-    './stories/**/*.stories.?(ts|tsx|js|jsx)',
-    '../../../ui/mobile/src/**/*.stories.?(ts|tsx|js|jsx)',
-  ],
+  framework: '@storybook/react-native',
+  stories: ['../../../ui/mobile/src/**/*.stories.@(js|jsx|ts|tsx)'],
   addons: [
     '@storybook/addon-ondevice-controls',
     '@storybook/addon-ondevice-actions',

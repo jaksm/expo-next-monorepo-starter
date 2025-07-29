@@ -24,7 +24,8 @@
   "workspaces": [
     "apps/*",
     "packages/*",
-    "ui/*"
+    "ui/*",
+    "storybook/*"
   ],
   "lint-staged": {
     "**/*.{ts,tsx,js,jsx,json,md}": [
