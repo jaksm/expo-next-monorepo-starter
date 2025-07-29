@@ -43,6 +43,7 @@
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@repo/babel-config": "*",
+    "@repo/metro-config": "*",
     "@repo/mobile": "*",
     "@react-native-async-storage/async-storage": "2.1.2",
     "@react-native-community/datetimepicker": "8.4.1",

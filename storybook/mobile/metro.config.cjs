@@ -1,7 +1,8 @@
-const { getDefaultConfig } = require('expo/metro-config');
+const { createMonorepoMetroConfig } = require('@repo/metro-config');
 const withStorybook = require('@storybook/react-native/metro/withStorybook');
 
-const defaultConfig = getDefaultConfig(__dirname);
+// Get the base monorepo Metro configuration
+const defaultConfig = createMonorepoMetroConfig(__dirname);
 
 module.exports = withStorybook(defaultConfig, {
   enabled: true,
