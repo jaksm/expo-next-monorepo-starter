@@ -44,7 +44,10 @@ const preview: Preview = {
     },
     // Story source code display
     docs: {
-      extractComponentDescription: (component: unknown, { notes }: { notes?: string | { markdown?: string; text?: string } }) => {
+      extractComponentDescription: (
+        component: unknown,
+        { notes }: { notes?: string | { markdown?: string; text?: string } }
+      ) => {
         if (notes) {
           return typeof notes === 'string'
             ? notes
