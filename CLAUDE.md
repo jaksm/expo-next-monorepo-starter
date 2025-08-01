@@ -31,6 +31,12 @@ This is an Expo Next.js Monorepo Starter built with Turborepo featuring full Rea
 - `npm run check-types` - TypeScript type checking across monorepo
 - `npm run test` - Run all tests across packages
 
+**Test-specific commands (from individual app/package directories):**
+
+- `npm run test:watch` - Run tests in watch mode (web app and mobile app)
+- `npm run test:coverage` - Run tests with coverage report (web app only)
+- `npm run test:watchAll` - Run tests in watch all mode (mobile app only)
+
 **Filtered commands for specific apps:**
 
 - `turbo dev --filter=web` - Run only Next.js web app (port 3000)
@@ -239,8 +245,14 @@ Follow the conventional commit format: `type(scope): description`
 - Runs ESLint with --max-warnings 0 policy
 - All checks must pass before commit
 
+**File Creation Policy:**
+- ALWAYS prefer editing existing files over creating new ones
+- NEVER create files unless absolutely necessary for the goal
+- NEVER proactively create documentation files (*.md) or README files
+- Only create documentation files if explicitly requested
+
 **Monorepo Benefits:**
 - Shared configurations prevent drift between apps
 - Cross-package dependencies handled automatically
-- Turborepo caching speeds up builds and tests
+- Turborepo caching speeds up builds and tests  
 - Consistent tooling across web and mobile development
